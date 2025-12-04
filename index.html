@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexiflair Tech - Innovating Packaging</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configure Tailwind to use CSS Variables for Theming -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--primary)',       /* Main Theme Color (e.g., Green-600) */
+                        accent: 'var(--accent)',         /* Lighter Accent (e.g., Green-500) */
+                        secondary: 'var(--secondary)',   /* Dark Contrast (e.g., Blue-900) */
+                        light: 'var(--light)',           /* Very Light Background (e.g., Green-50) */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <style>
+        /* Default Theme Variables (Green) */
+        :root {
+            --primary: #16a34a;  /* green-600 */
+            --accent: #22c55e;   /* green-500 */
+            --secondary: #1e3a8a; /* blue-900 - kept constant or changed based on need */
+            --light: #f0fdf4;    /* green-50 */
+        }
+
+        /* Ken Burns Effect for Hero Slider */
+        @keyframes kenBurns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+        .animate-ken-burns {
+            animation: kenBurns 10s alternate infinite ease-in-out;
+        }
+        
+        /* Smooth Fade Transition */
+        .slide {
+            transition: opacity 1s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Hide Scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Grayscale for Logos */
+        .brand-logo {
+            filter: grayscale(100%) opacity(0.6);
+            transition: all 0.3s ease;
+        }
+        /* Group hover effect handle karega parent div */
+        .client-box:hover .brand-logo {
+            filter: grayscale(0%) opacity(1);
+        }
+
+        /* Drag Cursor */
+        .cursor-grab { cursor: grab; }
+        .cursor-grabbing { cursor: grabbing; }
+
+        /* Triangle for Product Menu Highlight */
+        .product-triangle {
+            width: 0; 
+            height: 0; 
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid #f3f4f6;
+        }
+
+        /* Theme Color Button Transition */
+        .color-btn {
+            transition: transform 0.2s;
+        }
+        .color-btn:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-900 bg-white">
+
+    <!-- Top Navbar (Main) -->
+    <nav id="navbar" class="w-full bg-white shadow-sm h-[80px] flex items-center border-b border-gray-100 relative z-[50]">
+        <div class="w-full max-w-[95%] xl:max-w-[90%] mx-auto px-4 flex justify-between items-center h-full">
+            <!-- Logo -->
+            <a href="#" class="font-bold text-2xl flex items-center gap-2 text-secondary no-underline">
+                <div class="bg-accent p-2 rounded-lg">
+                    <i data-lucide="package" class="text-white w-6 h-6"></i>
+                </div>
+                <span>Flexiflair<span class="text-primary">Tech</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 h-full">
+                <a href="#home" class="font-medium text-gray-700 hover:text-primary transition-colors uppercase text-sm tracking-wide">Home</a>
+                
+                <!-- Products Link with Triangle Indicator -->
+                <div class="relative h-full flex items-center">
+                    <a href="#products" class="font-medium text-primary transition-colors uppercase text-sm tracking-wide flex flex-col items-center justify-center h-full">
+                        Products
+                        <!-- Triangle Indicator inside the menu item (Dynamic Color) -->
+                        <div class="absolute bottom-0 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[8px]" style="border-bottom-color: var(--primary);"></div>
+                    </a>
+                </div>
+
+                <a href="#about" class="font-medium text-gray-700 hover:text-primary transition-colors uppercase text-sm tracking-wide">About</a>
+                <a href="#clients" class="font-medium text-gray-700 hover:text-primary transition-colors uppercase text-sm tracking-wide">Clients</a>
+                <a href="#blogs" class="font-medium text-gray-700 hover:text-primary transition-colors uppercase text-sm tracking-wide">Blogs</a>
+                <a href="#contact" class="font-medium text-gray-700 hover:text-primary transition-colors uppercase text-sm tracking-wide">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" class="text-gray-800 hover:text-primary p-2">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white absolute w-full shadow-xl border-t top-[80px] left-0 z-50">
+            <div class="flex flex-col px-6 py-4 space-y-4">
+                <a href="#home" class="mobile-link block text-gray-700 font-medium hover:text-primary uppercase text-sm">Home</a>
+                <a href="#products" class="mobile-link block text-gray-700 font-medium hover:text-primary uppercase text-sm">Products</a>
+                <a href="#about" class="mobile-link block text-gray-700 font-medium hover:text-primary uppercase text-sm">About</a>
+                <a href="#clients" class="mobile-link block text-gray-700 font-medium hover:text-primary uppercase text-sm">Clients</a>
+                <a href="#blogs" class="mobile-link block text-gray-700 font-medium hover:text-primary uppercase text-sm">Blogs</a>
+                <a href="#contact" class="mobile-link block text-gray-700 font-medium hover:text-primary uppercase text-sm">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Secondary Product Submenu Row (Permanent, Clean) -->
+    <div class="w-full bg-gray-50 border-b border-gray-200 shadow-sm h-[50px] flex items-center overflow-hidden relative z-[40]">
+        <div class="w-full max-w-[95%] xl:max-w-[90%] mx-auto px-4 flex items-center h-full justify-center">
+            
+            <!-- Scrolling List -->
+            <div class="flex-1 overflow-x-auto no-scrollbar h-full flex items-center justify-center">
+                <div class="flex space-x-6 md:space-x-8 text-xs md:text-sm font-medium text-gray-600 whitespace-nowrap px-4 mx-auto">
+                    <a href="#products" class="hover:text-primary transition-all uppercase flex items-center gap-2">BOPP Labels</a>
+                    <span class="text-gray-300">|</span>
+                    <a href="#products" class="hover:text-primary transition-all uppercase flex items-center gap-2">Shrink Sleeves</a>
+                    <span class="text-gray-300">|</span>
+                    <a href="#products" class="hover:text-primary transition-all uppercase flex items-center gap-2">Adhesive Stickers</a>
+                    <span class="text-gray-300">|</span>
+                    <a href="#products" class="hover:text-primary transition-all uppercase flex items-center gap-2">Laminates & Pouches</a>
+                    <span class="text-gray-300">|</span>
+                    <a href="#products" class="hover:text-primary transition-all uppercase flex items-center gap-2">Inmould Labels</a>
+                    <span class="text-gray-300">|</span>
+                    <a href="#products" class="hover:text-primary transition-all uppercase flex items-center gap-2">Custom Solutions</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Slider -->
+    <div id="home" class="relative h-[calc(100vh-130px)] w-full overflow-hidden bg-gray-900 group">
+        <!-- Slides Container -->
+        <div id="slider-container" class="relative w-full h-full">
+            <!-- Slide 1 -->
+            <div class="slide opacity-100 bg-gray-900" data-index="0">
+                <div class="absolute inset-0 bg-black/20 z-10"></div> 
+                <img src="https://png.pngtree.com/thumb_back/fh260/background/20240104/pngtree-illustration-showcasing-the-texture-of-offset-printing-image_13912084.png" 
+                     class="w-full h-full object-cover animate-ken-burns" 
+                     alt="Printing Machine">
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide opacity-0 bg-gray-900" data-index="1">
+                <div class="absolute inset-0 bg-black/20 z-10"></div>
+                <img src="https://thumbs.dreamstime.com/b/en-un-%C3%A1rea-moderna-y-limpia-una-m%C3%A1quina-de-imprimir-imprimir%C3%A1-obras-arte-gran-lienzo-al-fondo-363295857.jpg" 
+                     class="w-full h-full object-cover animate-ken-burns" 
+                     alt="Labels">
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide opacity-0 bg-gray-900" data-index="2">
+                <div class="absolute inset-0 bg-black/20 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=2013&auto=format&fit=crop" 
+                     class="w-full h-full object-cover animate-ken-burns" 
+                     alt="Eco Packaging">
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="w-full max-w-[95%] xl:max-w-[90%] mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 relative">
+                     <!-- Decorative Background Elements -->
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-light rounded-full -z-10 opacity-60"></div>
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-blue-100 rounded-full -z-10 opacity-60"></div>
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop" alt="Factory Floor" class="rounded-2xl shadow-2xl w-full h-auto object-cover">
+                    <div class="absolute bottom-10 right-10 bg-white p-6 rounded-xl shadow-xl hidden md:block border border-gray-50">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-blue-100 p-3 rounded-full text-secondary">
+                                <i data-lucide="award" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Founded In</p>
+                                <p class="text-xl font-bold text-gray-800">April 2022</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 space-y-6">
+                    <div class="inline-block bg-light text-primary px-4 py-1 rounded-full text-sm font-semibold border border-gray-100">
+                        Who We Are
+                    </div>
+                    <!-- Updated Heading Style -->
+                    <h2 class="text-4xl font-bold text-gray-900 leading-tight">
+                        <span class="text-secondary">Transforming Brands with</span> <br />
+                        <span class="text-primary">Exceptional Packaging</span>
+                    </h2>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Flexiflair Tech isn't just a printing company; we are your brand partners. Since 2022, we've been delivering rotogravure and flexographic solutions that make your product fly off the shelves. We evolved from a proprietorship to a private limited company in 2024.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="text-accent w-5 h-5"></i>
+                            <span class="font-medium text-gray-700">High Quality</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="text-accent w-5 h-5"></i>
+                            <span class="font-medium text-gray-700">Cost Effective</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="text-accent w-5 h-5"></i>
+                            <span class="font-medium text-gray-700">Fast Delivery</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="text-accent w-5 h-5"></i>
+                            <span class="font-medium text-gray-700">Eco Friendly</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-secondary text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <svg class="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white" fill-opacity="0.05" />
+            </svg>
+        </div>
+        <div class="w-full max-w-[95%] xl:max-w-[90%] mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center relative z-10">
+            <div class="p-4">
+                <div class="text-4xl md:text-5xl font-bold text-accent mb-2">250+</div>
+                <div class="text-blue-200">Water Plants Served</div>
+            </div>
+            <div class="p-4">
+                <div class="text-4xl md:text-5xl font-bold text-accent mb-2">110+</div>
+                <div class="text-blue-200">Beverage Companies</div>
+            </div>
+            <div class="p-4">
+                <div class="text-4xl md:text-5xl font-bold text-accent mb-2">50+</div>
+                <div class="text-blue-200">FMCG Businesses</div>
+            </div>
+            <div class="p-4">
+                <div class="text-4xl md:text-5xl font-bold text-accent mb-2">2022</div>
+                <div class="text-blue-200">Year Established</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-light/50">
+        <div class="w-full max-w-[95%] xl:max-w-[90%] mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-primary font-bold tracking-wider uppercase text-sm">Our Portfolio</span>
+                <!-- Updated Heading Style -->
+                <h2 class="text-4xl font-bold mt-2 mb-4">
+                    <span class="text-secondary">Premium Packaging</span> <span class="text-primary">Solutions</span>
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">We offer a wide range of labeling and packaging solutions tailored to your needs.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <a href="#contact" class="group block bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors z-10"></div>
+                        <img src="https://cpimg.tistatic.com/8261000/b/4/packaged-drinking-water-bottle-label.jpg" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" 
+                             alt="BOPP Labels">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute -top-6 right-6 bg-blue-500 text-white p-3 rounded-full shadow-lg group-hover:bg-accent transition-colors">
+                            <i data-lucide="printer" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors">BOPP Labels</h3>
+                        <p class="text-gray-600 text-sm line-clamp-2">High clarity pearlized and transparent labels for high-speed beverages labeling.</p>
+                        <div class="mt-4 flex items-center text-blue-600 text-sm font-semibold group-hover:text-primary">
+                            View Details <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Product 2 -->
+                <a href="#contact" class="group block bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors z-10"></div>
+                        <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/33bbc8204953509.66b24e9a308d9.jpg" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" 
+                             alt="PVC Shrink Labels">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute -top-6 right-6 bg-accent text-white p-3 rounded-full shadow-lg group-hover:bg-blue-500 transition-colors">
+                            <i data-lucide="shrink" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors">PVC Shrink Labels</h3>
+                        <p class="text-gray-600 text-sm line-clamp-2">360-degree graphics that conform perfectly to unique bottle shapes.</p>
+                        <div class="mt-4 flex items-center text-blue-600 text-sm font-semibold group-hover:text-primary">
+                            View Details <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Product 3 -->
+                <a href="#contact" class="group block bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1616401784845-180882ba9ba8?q=80&w=2070&auto=format&fit=crop" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" 
+                             alt="Adhesive Stickers">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute -top-6 right-6 bg-purple-500 text-white p-3 rounded-full shadow-lg group-hover:bg-accent transition-colors">
+                            <i data-lucide="sticky-note" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors">Adhesive Stickers</h3>
+                        <p class="text-gray-600 text-sm line-clamp-2">Versatile self-adhesive solutions for premium branding and information.</p>
+                        <div class="mt-4 flex items-center text-blue-600 text-sm font-semibold group-hover:text-primary">
+                            View Details <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 4 -->
+                <a href="#contact" class="group block bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1595348020949-87cdfbb44174?q=80&w=2070&auto=format&fit=crop" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" 
+                             alt="Laminate Pouch">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute -top-6 right-6 bg-orange-500 text-white p-3 rounded-full shadow-lg group-hover:bg-accent transition-colors">
+                            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors">Laminate Pouch</h3>
+                        <p class="text-gray-600 text-sm line-clamp-2">Stand-up, zipper, and spout pouches for snacks, grains, and liquids.</p>
+                        <div class="mt-4 flex items-center text-blue-600 text-sm font-semibold group-hover:text-primary">
+                            View Details <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 5 -->
+                <a href="#contact" class="group block bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors z-10"></div>
+                        <img src="https://fiverr-res.cloudinary.com/images/t_smartwm/t_main1,q_auto,f_auto,q_auto,f_auto/v1/attachments/delivery/asset/27754c98a55ed236e4cf8c85d8a044a2-1751843444/Mockup/modern-bottle-label-design-juice-label-can-label.jpg" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" 
+                             alt="Inmould Labels">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute -top-6 right-6 bg-teal-500 text-white p-3 rounded-full shadow-lg group-hover:bg-accent transition-colors">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors">Inmould Labels</h3>
+                        <p class="text-gray-600 text-sm line-clamp-2">Integral part of the container offering superior durability and scratch resistance.</p>
+                        <div class="mt-4 flex items-center text-blue-600 text-sm font-semibold group-hover:text-primary">
+                            View Details <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 6 -->
+                <a href="#contact" class="group block bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?q=80&w=1974&auto=format&fit=crop" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" 
+                             alt="Custom Labels">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute -top-6 right-6 bg-pink-500 text-white p-3 rounded-full shadow-lg group-hover:bg-accent transition-colors">
+                            <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors">Custom Labels</h3>
+                        <p class="text-gray-600 text-sm line-clamp-2">Tailor-made designs, special effects (foil, texture) to fit your brand needs.</p>
+                        <div class="mt-4 flex items-center text-blue-600 text-sm font-semibold group-hover:text-primary">
+                            View Details <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section id="clients" class="py-20 bg-white border-t border-gray-100 overflow-hidden">
+        <div class="w-full max-w-[95%] xl:max-w-[90%] mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-gray-500 uppercase tracking-widest text-sm font-semibold">Our Clientele</span>
+                <!-- Updated Heading Style -->
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">
+                    <span class="text-secondary">Trusted by</span> <span class="text-primary">Industry Leaders</span>
+                </h2>
+                <p class="text-gray-500 mt-3">Proudly serving India's top beverage and FMCG brands.</p>
+            </div>
+            
+            <div class="relative w-full group">
+                 <button id="client-prev" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg p-3 rounded-full text-gray-600 hover:text-primary transition-all opacity-0 group-hover:opacity-100 border border-gray-100">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+                <button id="client-next" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg p-3 rounded-full text-gray-600 hover:text-primary transition-all opacity-0 group-hover:opacity-100 border border-gray-100">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+
+                <!-- Scrolling Container -->
+                <div id="clients-scroll-container" class="flex items-center gap-12 overflow-x-auto no-scrollbar py-8 px-4 cursor-grab select-none">
+                    <!-- Wrapped logos in a rectangular (h-24) gray box div -->
+                    <div class="flex-shrink-0">
+                        <div class="client-box bg-gray-50 px-8 py-2 rounded-xl border border-gray-100 h-24 w-48 flex items-center justify-center hover:bg-white hover:shadow-md transition-all duration-300">
+                            <img src="https://placehold.co/180x80/white/333?text=TATA+Copper&font=montserrat" alt="Tata Copper" class="brand-logo h-12 w-auto object-contain max-w-full max-h-full">
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="client-box bg-gray-50 px-8 py-2 rounded-xl border border-gray-100 h-24 w-48 flex items-center justify-center hover:bg-white hover:shadow-md transition-all duration-300">
+                            <img src="https://placehold.co/180x80/white/333?text=Mother+Dairy&font=montserrat" alt="Mother Dairy" class="brand-logo h-12 w-auto object-contain max-w-full max-h-full">
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="client-box bg-gray-50 px-8 py-2 rounded-xl border border-gray-100 h-24 w-48 flex items-center justify-center hover:bg-white hover:shadow-md transition-all duration-300">
+                            <img src="https://placehold.co/180x80/white/333?text=Patanjali&font=montserrat" alt="Patanjali" class="brand-logo h-12 w-auto object-contain max-w-full max-h-full">
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="client-box bg-gray-50 px-8 py-2 rounded-xl border border-gray-100 h-24 w-48 flex items-center justify-center hover:bg-white hover:shadow-md transition-all duration-300">
+                            <img src="https://placehold.co/180x80/white/333?text=Clean+Water&font=montserrat" alt="Clean Water" class="brand-logo h-12 w-auto object-contain max-w-full max-h-full">
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="client-box bg-gray-50 px-8 py-2 rounded-xl border border-gray-100 h-24 w-48 flex items-center justify-center hover:bg-white hover:shadow-md transition-all duration-300">
+                            <img src="https://placehold.co/180x80/white/333?text=Agua+Da+M&font=montserrat" alt="Agua Da Montanha" class="brand-logo h-12 w-auto object-contain max-w-full max-h-full">
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="client-box bg-gray-50 px-8 py-2 rounded-xl border border-gray-100 h-24 w-48 flex items-center justify-center hover:bg-white hover:shadow-md transition-all duration-300">
+                            <img src="https://placehold.co/180x80/white/333?text=Brahmgange&font=montserrat" alt="Brahmgange" class="brand-logo h-12 w-auto object-contain max-w-full max-h-full">
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="client-box bg-gray-50 px-8 py-2 rounded-xl border border-gray-100 h-24 w-48 flex items-center justify-center hover:bg-white hover:shadow-md transition-all duration-300">
+                            <img src="https://placehold.co/180x80/white/333?text=Bisleri&font=montserrat" alt="Bisleri" class="brand-logo h-12 w-auto object-contain max-w-full max-h-full">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-light">
+        <div class="w-full max-w-[95%] xl:max-w-[90%] mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-primary font-bold tracking-wider uppercase text-sm">Testimonials</span>
+                <!-- Updated Heading Style -->
+                <h2 class="text-4xl font-bold mt-2">
+                    <span class="text-secondary">What Our</span> <span class="text-primary">Clients Say</span>
+                </h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg relative border-t-4 border-accent">
+                    <div class="absolute -top-5 left-8 bg-accent text-white p-2 rounded-full shadow-lg"><i data-lucide="quote" class="w-5 h-5 fill-white"></i></div>
+                    <p class="text-gray-600 italic mb-6 pt-4 leading-relaxed">"Flexiflair transformed our packaging with their innovative designs. Our sales have significantly increased since we started working with them."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 font-bold">CW</div>
+                        <div><h4 class="font-bold text-gray-900 text-sm">Clean Water Pvt Ltd</h4><span class="text-xs text-gray-500">Procurement Manager</span></div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg relative border-t-4 border-blue-500">
+                    <div class="absolute -top-5 left-8 bg-blue-500 text-white p-2 rounded-full shadow-lg"><i data-lucide="quote" class="w-5 h-5 fill-white"></i></div>
+                    <p class="text-gray-600 italic mb-6 pt-4 leading-relaxed">"The team is highly professional. Their attention to detail regarding food safety compliance and regulatory standards is unmatched."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 font-bold">AM</div>
+                        <div><h4 class="font-bold text-gray-900 text-sm">Agua Da Montanha</h4><span class="text-xs text-gray-500">Quality Head</span></div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg relative border-t-4 border-accent">
+                    <div class="absolute -top-5 left-8 bg-accent text-white p-2 rounded-full shadow-lg"><i data-lucide="quote" class="w-5 h-5 fill-white"></i></div>
+                    <p class="text-gray-600 italic mb-6 pt-4 leading-relaxed">"As a startup, finding affordable yet high-quality packaging was crucial. Flexiflair delivered beyond expectations with great turnaround time."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 font-bold">BB</div>
+                        <div><h4 class="font-bold text-gray-900 text-sm">Brahmgange Beverages</h4><span class="text-xs text-gray-500">Director</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blogs" class="py-20 bg-white">
+        <div class="w-full max-w-[95%] xl:max-w-[90%] mx-auto px-4">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <!-- Updated Heading Style -->
+                    <h2 class="text-4xl font-bold">
+                        <span class="text-secondary">Latest</span> <span class="text-primary">Insights</span>
+                    </h2>
+                    <p class="text-gray-600 mt-2">Trends and updates from the packaging world.</p>
+                </div>
+                <div class="flex gap-2">
+                     <button id="blog-prev" class="p-2 border border-gray-200 rounded-full hover:bg-light transition-colors"><i data-lucide="chevron-left" class="w-6 h-6 text-gray-600"></i></button>
+                     <button id="blog-next" class="p-2 border border-gray-200 rounded-full hover:bg-light transition-colors"><i data-lucide="chevron-right" class="w-6 h-6 text-gray-600"></i></button>
+                </div>
+            </div>
+
+            <div id="blog-container" class="flex gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4">
+                <div class="group cursor-pointer min-w-[300px] md:min-w-[400px] snap-start border border-gray-100 rounded-xl hover:shadow-xl transition-all">
+                    <div class="overflow-hidden rounded-t-xl"><img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=2013&auto=format&fit=crop" alt="Blog 1" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-sm text-primary mb-2 font-semibold"><span>Oct 12, 2024</span> • <span>Sustainability</span></div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors">The Rise of Eco-Friendly Packaging</h3>
+                        <p class="text-gray-600 line-clamp-2 text-sm">Why sustainability is no longer an option but a necessity for modern FMCG brands in India.</p>
+                        <a href="#" class="inline-block mt-4 text-blue-600 font-semibold hover:underline">Read More</a>
+                    </div>
+                </div>
+                <div class="group cursor-pointer min-w-[300px] md:min-w-[400px] snap-start border border-gray-100 rounded-xl hover:shadow-xl transition-all">
+                    <div class="overflow-hidden rounded-t-xl"><img src="https://fiverr-res.cloudinary.com/images/t_smartwm/t_main1,q_auto,f_auto,q_auto,f_auto/v1/attachments/delivery/asset/27754c98a55ed236e4cf8c85d8a044a2-1751843444/Mockup/modern-bottle-label-design-juice-label-can-label.jpg" alt="Blog 2" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-sm text-primary mb-2 font-semibold"><span>Nov 05, 2024</span> • <span>Materials</span></div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors">BOPP vs PVC Labels: Which is Right?</h3>
+                        <p class="text-gray-600 line-clamp-2 text-sm">A technical deep dive into material properties, cost, and durability to help you choose the best label.</p>
+                        <a href="#" class="inline-block mt-4 text-blue-600 font-semibold hover:underline">Read More</a>
+                    </div>
+                </div>
+                <div class="group cursor-pointer min-w-[300px] md:min-w-[400px] snap-start border border-gray-100 rounded-xl hover:shadow-xl transition-all">
+                    <div class="overflow-hidden rounded-t-xl"><img src="https://hrzone.com/app/uploads/2022/01/istock-539260181.jpg" alt="Blog 3" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-sm text-primary mb-2 font-semibold"><span>Dec 01, 2024</span> • <span>Branding</span></div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors">Packaging & Consumer Trust</h3>
+                        <p class="text-gray-600 line-clamp-2 text-sm">Studies show that premium packaging directly correlates with perceived brand value and customer loyalty.</p>
+                        <a href="#" class="inline-block mt-4 text-blue-600 font-semibold hover:underline">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Theme Switcher -->
+    <footer id="contact" class="bg-gray-900 text-white pt-20 pb-10 relative">
+        <div class="w-full max-w-[95%] xl:max-w-[90%] mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="space-y-4">
+                    <div class="font-bold text-2xl flex items-center gap-2 mb-4">
+                        <div class="bg-accent p-1.5 rounded-lg">
+                            <i data-lucide="package" class="text-white w-5 h-5"></i>
+                        </div>
+                        <span>Flexiflair<span class="text-primary">Tech</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">Innovating Packaging, Enhancing Brands.<br>We provide top-notch printing solutions tailored for your business needs.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#home" class="hover:text-accent transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-accent transition-colors">About Us</a></li>
+                        <li><a href="#products" class="hover:text-accent transition-colors">Products</a></li>
+                        <li><a href="#blogs" class="hover:text-accent transition-colors">Blogs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact Info</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li class="flex items-start gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-accent flex-shrink-0 mt-0.5"></i> <span>Building No 38A, Gali No D-13, Badarpur, New Delhi, 110044</span></li>
+                        <li class="flex items-center gap-3"><i data-lucide="mail" class="w-5 h-5 text-accent flex-shrink-0"></i> <a href="mailto:info@flexiflair.com" class="hover:text-white">info@flexiflair.com</a></li>
+                        <li class="flex items-center gap-3"><i data-lucide="phone" class="w-5 h-5 text-accent flex-shrink-0"></i> <span>+91 9810XXXXXX</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Follow Us & Theme</h4>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="#" class="bg-gray-800 p-2 rounded-full hover:bg-accent transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="bg-gray-800 p-2 rounded-full hover:bg-accent transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        <a href="#" class="bg-gray-800 p-2 rounded-full hover:bg-accent transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    </div>
+                    
+                    <!-- Theme Switcher Buttons -->
+                    <div>
+                        <p class="text-xs text-gray-500 mb-2 uppercase tracking-wide">Website Color Theme</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="setTheme('green')" class="color-btn w-6 h-6 rounded-full bg-green-600 border border-white/20" title="Green (Default)"></button>
+                            <button onclick="setTheme('blue')" class="color-btn w-6 h-6 rounded-full bg-blue-600 border border-white/20" title="Blue"></button>
+                            <button onclick="setTheme('red')" class="color-btn w-6 h-6 rounded-full bg-red-600 border border-white/20" title="Red"></button>
+                            <button onclick="setTheme('purple')" class="color-btn w-6 h-6 rounded-full bg-purple-600 border border-white/20" title="Purple"></button>
+                            <button onclick="setTheme('yellow')" class="color-btn w-6 h-6 rounded-full bg-yellow-500 border border-white/20" title="Yellow"></button>
+                            <button onclick="setTheme('grey')" class="color-btn w-6 h-6 rounded-full bg-gray-600 border border-white/20" title="Grey"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">
+                <p>&copy; 2025 Flexiflair Tech Private Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        // Theme Switcher Logic
+        const root = document.documentElement;
+        
+        const themes = {
+            green: { primary: '#16a34a', accent: '#22c55e', secondary: '#1e3a8a', light: '#f0fdf4' },
+            blue: { primary: '#2563eb', accent: '#3b82f6', secondary: '#1e293b', light: '#eff6ff' },
+            red: { primary: '#dc2626', accent: '#ef4444', secondary: '#450a0a', light: '#fef2f2' },
+            purple: { primary: '#9333ea', accent: '#a855f7', secondary: '#3b0764', light: '#faf5ff' },
+            yellow: { primary: '#ca8a04', accent: '#eab308', secondary: '#422006', light: '#fefce8' },
+            grey: { primary: '#4b5563', accent: '#6b7280', secondary: '#111827', light: '#f9fafb' }
+        };
+
+        function setTheme(color) {
+            const theme = themes[color];
+            if(theme) {
+                root.style.setProperty('--primary', theme.primary);
+                root.style.setProperty('--accent', theme.accent);
+                root.style.setProperty('--secondary', theme.secondary);
+                root.style.setProperty('--light', theme.light);
+            }
+        }
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Hero Slider with Fade Effect
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function nextSlide() {
+            // Fade out current
+            slides[currentSlide].classList.remove('opacity-100');
+            slides[currentSlide].classList.add('opacity-0');
+            
+            // Move to next
+            currentSlide = (currentSlide + 1) % slides.length;
+            
+            // Fade in next
+            slides[currentSlide].classList.remove('opacity-0');
+            slides[currentSlide].classList.add('opacity-100');
+        }
+        
+        // Start Loop (2 Seconds)
+        slideInterval = setInterval(nextSlide, 2000);
+
+        // Clients Scroll (Draggable)
+        const slider = document.getElementById('clients-scroll-container');
+        // Clone for loop feel
+        slider.innerHTML += slider.innerHTML;
+
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        slider.addEventListener('mousedown', (e) => {
+            isDown = true;
+            slider.classList.add('cursor-grabbing');
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+        });
+        slider.addEventListener('mouseleave', () => { isDown = false; slider.classList.remove('cursor-grabbing'); });
+        slider.addEventListener('mouseup', () => { isDown = false; slider.classList.remove('cursor-grabbing'); });
+        slider.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - slider.offsetLeft;
+            const walk = (x - startX) * 2;
+            slider.scrollLeft = scrollLeft - walk;
+        });
+
+        // Touch events for mobile
+        slider.addEventListener('touchstart', (e) => {
+            isDown = true;
+            startX = e.touches[0].pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+        });
+        slider.addEventListener('touchend', () => { isDown = false; });
+        slider.addEventListener('touchmove', (e) => {
+            if (!isDown) return;
+            const x = e.touches[0].pageX - slider.offsetLeft;
+            const walk = (x - startX) * 2;
+            slider.scrollLeft = scrollLeft - walk;
+        });
+
+        // Manual Buttons
+        document.getElementById('client-next').addEventListener('click', () => {
+            slider.scrollTo({ left: slider.scrollLeft + 300, behavior: 'smooth' });
+        });
+        document.getElementById('client-prev').addEventListener('click', () => {
+            slider.scrollTo({ left: slider.scrollLeft - 300, behavior: 'smooth' });
+        });
+
+        // Blog Slider
+        const blogContainer = document.getElementById('blog-container');
+        document.getElementById('blog-next').addEventListener('click', () => {
+            blogContainer.scrollBy({ left: 350, behavior: 'smooth' });
+        });
+        document.getElementById('blog-prev').addEventListener('click', () => {
+            blogContainer.scrollBy({ left: -350, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
